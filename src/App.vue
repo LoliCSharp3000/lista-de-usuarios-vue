@@ -1,14 +1,14 @@
 <template>
   <div>
     <input type="text" placeholder="Pon tu nombre" v-model="input">
-    <button type="button" @click="mandar(user)">mandar</button> 
+    <button type="button" @click="mandar">mandar</button> 
     <p v-if="user !== ''">{{ mensaje }}</p>
     <button type="button" @click="agregar">Agregar Usuario</button>
     <ul>
-      <li v-for="items in lista" :key="items">{{ items }}</li> 
+      <li v-for="item in lista" :key="item">{{ items }}</li> 
     </ul>
     <input type="text" placeholder="Pon a que usuario quieres elminar" v-model="usueli">
-
+    <button type="button" @click="eliminar">Eliminar</button>
   </div>
 </template>
 
@@ -35,12 +35,13 @@
       agregar(){
         if(this.user !== ''){
           this.lista.push(this.user);
+          this.input = '';
+          this.user = '';
         }
       },
       eliminar(){
-        if(this.user == this.usueli){
-          this.lista.Vue.delete(this.user); //ver si funciona
-        }
+        this.lista = this.lista.filter(item => item !== this.usueli);
+        this.usueli = '';
       }
     }
   }
